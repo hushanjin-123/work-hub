@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkHub · 本地运营主站</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2329;--sub:#646a73;--line:#e5e6eb;--blue:#2563eb;--green:#16a34a;--yellow:#d97706;--red:#dc2626;--gray:#9ca3af}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);padding:20px 32px}
+header h1{font-size:22px}
+header p{color:var(--sub);font-size:13px;margin-top:4px}
+nav{display:flex;gap:8px;padding:14px 32px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+.tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 16px;font-size:14px;cursor:pointer;color:var(--sub)}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+main{max-width:1080px;margin:0 auto;padding:24px 32px}
+section[hidden]{display:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card b{font-size:26px;display:block}
+.card span{color:var(--sub);font-size:13px}
+h2{font-size:16px;margin:22px 0 10px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#eee}
+.item .body{padding:10px 12px}
+.item .t{font-size:14px;font-weight:600}
+.item .m{color:var(--sub);font-size:12px;margin-top:2px}
+.badge{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin-top:6px;color:#fff}
+.b-DONE{background:var(--green)}.b-DOING{background:var(--blue)}.b-REVIEW1,.b-REVIEW2{background:var(--yellow)}.b-REWORK{background:var(--red)}.b-TODO{background:var(--gray)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0f1f3;font-size:13px}
+ul.tight{margin:6px 0 6px 18px;font-size:14px}
+ul.tight li{margin:4px 0}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--sub)}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:20px}
+@media(max-width760px){.cards{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>WorkHub · 本地运营主站</h1>
+<p id="updated">数据加载中…</p>
+</header>
+<nav>
+<button class="tab active" data-t="overview">总览</button>
+<button class="tab" data-t="review">制作审核</button>
+<button class="tab" data-t="dev">项目开发</button>
+<button class="tab" data-t="pipe">流水线说明</button>
+</nav>
+<main>
+<section id="overview">
+<div class="cards" id="stats"></div>
+<h2>最近动态</h2>
+<div class="note" id="recent"></div>
+</section>
+<section id="review" hidden>
+<h2>制作审核台（成果画廊）</h2>
+<div class="gallery" id="gallery"></div>
+<p class="note" style="margin-top:14px">审核结论以仓库 review1/ 与 review2/ 报告为准；本页只读展示，数据由监工巡检与二审同步写入 data.json。</p>
+</section>
+<section id="dev" hidden>
+<h2>项目开发看板</h2>
+<table id="devtable"><thead><tr><th>编号</th><th>项目</th><th>状态</th><th>承接</th><th>更新</th><th>说明</th></tr></thead><tbody></tbody></table>
+</section>
+<section id="pipe" hidden>
+<h2>三Agent流水线</h2>
+<ul class="tight">
+<li><b>项目经理 Codex</b>：写 plan/ 规划与验收标准、review2/ 二审、部署决策。</li>
+<li><b>监工 千问</b>：拆 tasks/ 工单、每 10 分钟巡检、review1/ 一审（六问清单）。</li>
+<li><b>员工 WorkBuddy</b>：多窗口执行，成果交 output/，自检不下合格结论。</li>
+<li><b>老板 你</b>：定规则、批节点、终验收。</li>
+</ul>
+<h2>状态机</h2>
+<p class="note">TODO → DOING → REVIEW1 → REVIEW2 → DONE；任一审查不合格改 REWORK 退回 DOING。</p>
+<h2>三条红线</h2>
+<ul class="tight">
+<li>不绕开 ai-team-board 仓库口头派活；</li>
+<li>不让干活者审自己的活；</li>
+<li>部署必须过人批准这一关。</li>
+</ul>
+<h2>本站运营规则</h2>
+<ul class="tight">
+<li>新功能开发走 TASK → WORK → output → 一审 → 二审 → 合并 main（Pages 自动重发）。</li>
+<li>监工写 REVIEW1 时同步 data.json 的 reviews 条目；Codex 二审时同步 projects 条目。</li>
+<li>巡检附加项：访问公网镜像首页，确认返回 200 且 data.json 可解析。</li>
+</ul>
+</section>
+</main>
+<footer>数据源 data.json · 站点仓库 hushanjin-123/work-hub · 协作总线 hushanjin-123/ai-team-board</footer>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==b.dataset.t);});
+const B=s=>'<span class="badge b-'+s+'">'+s+'</span>';
+fetch('data.json').then(r=>r.json()).then(d=>{
+$('#updated').textContent='数据更新：'+d.updated+' · 本地运行 python3 -m http.server 8080 后访问 localhost:8080';
+const P=d.projects,R=d.reviews;
+const cnt=f=>P.filter(f).length;
+$('#stats').innerHTML=[['项目总数',P.length],['进行中',cnt(p=>p.status==='DOING')],['待审在审',cnt(p=>p.status.indexOf('REVIEW')===0)],['已完成',cnt(p=>p.status==='DONE')]].map(x=>'<div class="card"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+$('#recent').innerHTML='<ul class="tight">'+d.recent.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+$('#gallery').innerHTML=R.map(r=>'<div class="item">'+(r.cover?'<img src="'+r.cover+'" alt="'+r.title+'" loading="lazy">':'')+'<div class="body"><div class="t">'+r.title+'</div><div class="m">'+r.meta+'</div>'+B(r.status)+'</div></div>').join('');
+$('#devtable tbody').innerHTML=P.map(p=>'<tr><td>'+p.id+'</td><td>'+p.name+'</td><td>'+B(p.status)+'</td><td>'+p.owner+'</td><td>'+p.updated+'</td><td>'+p.note+'</td></tr>').join('');
+}).catch(()=>{$('#updated').textContent='data.json 读取失败：请用本地服务器打开（python3 -m http.server 8080），不要直接双击 html 文件。';});
+</script>
+</body>
+</html>
