@@ -1,0 +1,25 @@
+{
+  "updated": "2026-12-19",
+  "recent": [
+    "2026-12-19 WorkHub 主站 v1 上线（本机 + GitHub Pages 镜像）",
+    "2026-12-18 监工切换为千问，10 分钟巡检待千问侧建任务；豆包巡检任务已暂停",
+    "2026-12-18 ai-team-board 协作总线建仓完成（README、BOARD、五目录、四模板）",
+    "2026-12-18 三Agent协作操作手册飞书文档交付并同步千问监工版",
+    "2026-12-17 双档数显龙头起泡器 7 张套图交付完成"
+  ],
+  "projects": [
+    {"id": "P-001", "name": "俄罗斯电商套图流水线", "status": "DONE", "owner": "WorkBuddy 执行 / 豆包出图", "updated": "2026-12-17", "note": "4 套 7 张套图（粉色/蓝色 A16 冲牙器、三档/双档数显起泡器），后续新套图按同一模板走流水线"},
+    {"id": "P-002", "name": "三Agent协作操作手册", "status": "DONE", "owner": "豆包", "updated": "2026-12-18", "note": "飞书在线文档，含阶段 0-6 步骤、模板、排障表；监工口径已切千问"},
+    {"id": "P-003", "name": "ai-team-board 协作总线", "status": "DONE", "owner": "豆包搭建 / 千问运营", "updated": "2026-12-18", "note": "仓库与状态机就绪；千问 10 分钟巡检任务待你在千问办公创建"},
+    {"id": "P-004", "name": "WorkHub 本地运营主站", "status": "DOING", "owner": "豆包 v1 / 流水线运营", "updated": "2026-12-19", "note": "v1 已上线；Pages 镜像待开启，后续功能走 TASK→WORK 流水线"},
+    {"id": "P-005", "name": "新项目接入位", "status": "TODO", "owner": "待派单", "updated": "2026-12-19", "note": "任何新开发需求：你先对 Codex 说目标，规划入 plan/ 后自动进入本看板"}
+  ],
+  "reviews": [
+    {"title": "粉色 A16 冲牙器套图", "meta": "7 张 · 3:4 · 俄文", "status": "DONE", "cover": "https://aka.doubaocdn.com/s/yNBdPCaBTK"},
+    {"title": "蓝色 A16 冲牙器套图", "meta": "7 张 · 3:4 · 俄文", "status": "DONE", "cover": "https://aka.doubaocdn.com/s/EW92zSOYMU"},
+    {"title": "三档数显起泡器套图", "meta": "7 张 · 3:4 · 俄文", "status": "DONE", "cover": "https://aka.doubaocdn.com/s/CWsEGsNc8g"},
+    {"title": "双档数显起泡器套图", "meta": "7 张 · 3:4 · 俄文", "status": "DONE", "cover": "https://aka.doubaocdn.com/s/vHKnZP235A"},
+    {"title": "三Agent协作操作手册", "meta": "飞书文档 · 千问监工版", "status": "DONE", "cover": ""},
+    {"title": "WorkHub 主站 v1", "meta": "静态单页 · 待 Pages 镜像", "status": "REVIEW2", "cover": ""}
+  ]
+}
